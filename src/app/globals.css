@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+/* ---------- Design tokens (green agriculture theme) ---------- */
+@theme {
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), Georgia, serif;
+
+  --color-cream: #f6f8ef;
+  --color-forest-50: #eef7ee;
+  --color-forest-100: #d6ecd5;
+  --color-forest-200: #b0d9ae;
+  --color-forest-300: #7fbf7c;
+  --color-forest-400: #4fa24c;
+  --color-forest-500: #2f8530;
+  --color-forest-600: #226a26;
+  --color-forest-700: #1c5421;
+  --color-forest-800: #17431c;
+  --color-forest-900: #0f2e14;
+  --color-forest-950: #08190b;
+  --color-lime: #b5e655;
+  --color-wheat: #f2c14e;
+  --color-soil: #7a5432;
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-fade-up: fade-up 0.45s ease-out both;
+  --animate-sway: sway 5s ease-in-out infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes sway {
+    0%, 100% { transform: rotate(-3deg); }
+    50% { transform: rotate(3deg); }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-forest-950);
+}
+
+/* Subtle grain/dot texture used on light sections */
+.bg-dots {
+  background-image: radial-gradient(rgba(34, 106, 38, 0.12) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Thin, tidy scrollbar for the chat window */
+.chat-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-forest-200) transparent;
+}
+
+/* Typing indicator dots */
+.typing-dot {
+  animation: typing 1.2s infinite ease-in-out;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.15s; }
+.typing-dot:nth-child(3) { animation-delay: 0.3s; }
+@keyframes typing {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-5px); opacity: 1; }
+}
+
+/* Markdown inside AI answers */
+.prose-agri { line-height: 1.65; }
+.prose-agri > * + * { margin-top: 0.7em; }
+.prose-agri h1, .prose-agri h2, .prose-agri h3 {
+  font-weight: 700;
+  color: var(--color-forest-800);
+  line-height: 1.3;
+}
+.prose-agri h1 { font-size: 1.15em; }
+.prose-agri h2 { font-size: 1.08em; }
+.prose-agri h3 { font-size: 1em; }
+.prose-agri strong { color: var(--color-forest-800); font-weight: 700; }
+.prose-agri ul, .prose-agri ol { padding-left: 1.25em; }
+.prose-agri ul { list-style: none; }
+.prose-agri ul > li { position: relative; }
+.prose-agri ul > li::before {
+  content: "";
+  position: absolute;
+  left: -0.95em;
+  top: 0.62em;
+  width: 0.4em;
+  height: 0.4em;
+  border-radius: 999px;
+  background: var(--color-forest-400);
+}
+.prose-agri ol { list-style: decimal; }
+.prose-agri ol > li::marker { color: var(--color-forest-500); font-weight: 700; }
+.prose-agri li + li { margin-top: 0.3em; }
+.prose-agri a { color: var(--color-forest-600); text-decoration: underline; text-underline-offset: 2px; }
+.prose-agri code {
+  background: var(--color-forest-50);
+  padding: 0.1em 0.35em;
+  border-radius: 0.3em;
+  font-size: 0.9em;
+}
+.prose-agri table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9em;
+  display: block;
+  overflow-x: auto;
+}
+.prose-agri th, .prose-agri td {
+  border: 1px solid var(--color-forest-100);
+  padding: 0.4em 0.6em;
+  text-align: left;
+}
+.prose-agri th { background: var(--color-forest-50); color: var(--color-forest-800); }
+.prose-agri blockquote {
+  border-left: 3px solid var(--color-wheat);
+  padding-left: 0.8em;
+  color: #4b5a4d;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
